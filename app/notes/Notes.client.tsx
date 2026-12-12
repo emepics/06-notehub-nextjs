@@ -7,7 +7,7 @@ import Modal from "@/components/Modal/Modal";
 import NoteForm from "@/components/NoteForm/NoteForm";
 import { useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { fetchNotes } from "@/lib/api";
 export default function NotesClient() {
   const [page, setPage] = useState(1);
@@ -21,6 +21,7 @@ export default function NotesClient() {
     queryKey: ["notes", page, search],
     queryFn: () => fetchNotes({ page, search }),
     refetchOnMount: false,
+    placeholderData: keepPreviousData,
     retry: false,
   });
   return (
